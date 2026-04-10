@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web-app-pdb
+  labels:
+    app: web-app
+spec:
+  # Минимум 1 под должен быть доступен всегда
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: web-app
+
